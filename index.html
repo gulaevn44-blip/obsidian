@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OBSIDIAN — Детейлинг в Ярославле</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <script defer src="price.js"></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <strong><i>///</i> OBSIDIAN</strong>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-controls="mainNav" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav id="mainNav">
+        <a href="#price">Услуги</a>
+        <a href="#gallery">Наши работы</a>
+        <a href="#about">О нас</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="#booking" class="nav-button">
+        Записаться
+      </a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>Премиальный детейлинг • Ярославль</small>
+          <h1>Искусство<br>детейлинга<span>.</span></h1>
+          <a class="button" href="#price">Рассчитать стоимость　↘</a>
+        </div>
+        <img src="car.webp" width="1774" height="887" fetchpriority="high" decoding="async" alt="Чёрное купе под светом студийных ламп">
+      </section>
+      <section id="price">
+        <div>
+          <small>01 / Калькулятор</small>
+          <h2>Стоимость услуг</h2>
+          <p>Цены указаны для легкового автомобиля.</p>
+        </div>
+        <div>
+          <div id="services"></div>
+          <div class="total">Итого <output aria-live="polite"></output></div>
+        </div>
+      </section>
+      <div class="comparison">
+        <img src="car.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Автомобиль">
+      </div>
+      <input type="range" min="0" max="100" value="50" id="slider" aria-label="Сравнение до и после">
+      <section class="gallery" id="gallery">
+        <small>02 / Портфолио</small>
+        <h2>Наши работы</h2>
+        <div class="gallery-grid">
+          <div class="gallery-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <img src="car.webp" width="1774" height="887" loading="lazy" decoding="async" alt="Porsche 911">
+            <h3>Porsche 911</h3>
+            <p>Полировка и керамика</p>
+          </div>
+          <div class="gallery-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <img src="bmw.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="BMW M5">
+            <h3>BMW M5</h3>
+            <p>Защитная плёнка</p>
+          </div>
+          <div class="gallery-card" tabindex="0" role="button" aria-haspopup="dialog">
+            <img src="mercedes.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Mercedes AMG GT">
+            <h3>Mercedes AMG GT</h3>
+            <p>Комплексный детейлинг</p>
+          </div>
+        </div>
+      </section>
+      <section class="about" id="about">
+        <small>03 / О НАС</small>
+        <h2>Философия OBSIDIAN</h2>
+        <p>
+          OBSIDIAN — студия премиального детейлинга
+          в Ярославле. Мы восстанавливаем внешний вид
+          автомобилей и защищаем их от повседневных
+          повреждений.
+        </p>
+        <div class="advantages">
+          <div class="advantage">
+            <h3>01</h3>
+            <h4>Качество</h4>
+            <p>Профессиональные материалы и оборудование.</p>
+          </div>
+          <div class="advantage">
+            <h3>02</h3>
+            <h4>Точность</h4>
+            <p>Внимание к каждой детали автомобиля.</p>
+          </div>
+          <div class="advantage">
+            <h3>03</h3>
+            <h4>Прозрачность</h4>
+            <p>Согласование стоимости до начала работ.</p>
+          </div>
+        </div>
+      </section>
+      <section class="booking" id="booking">
+        <small>04 / Онлайн-запись</small>
+        <h2>Записаться на детейлинг</h2>
+        <div class="order-summary">
+          <h3>Ваш заказ</h3>
+          <div id="orderList">
+            Выберите услуги в калькуляторе
+          </div>
+          <h3 id="orderTotal">Итого — 0 ₽</h3>
+        </div>
+        <p>Учебная форма. Используйте вымышленные данные. Заявка не отправляется.</p>
+        <form id="bookingForm" onsubmit="return false">
+          <input type="text" placeholder="Ваше имя" aria-label="Ваше имя" required>
+          <input type="tel" placeholder="Номер телефона" aria-label="Телефон" required>
+          <input type="text" placeholder="Марка и модель автомобиля" aria-label="Автомобиль" required>
+          <input type="date" id="date" aria-label="Дата посещения" required>
+          <select id="time" aria-label="Время" required>
+            <option value="">Выберите время</option>
+            <option>10:00</option>
+            <option>11:00</option>
+            <option>12:00</option>
+            <option>13:00</option>
+            <option>14:00</option>
+            <option>16:00</option>
+            <option>18:00</option>
+            <option>20:00</option>
+          </select>
+          <button type="submit" class="button">
+            Проверить запись →
+          </button>
+          <p id="bookingResult" role="status"></p>
+        </form>
+      </section>
+      <section class="contacts" id="contacts">
+        <div class="contacts-info">
+          <small>05 / Контакты</small>
+          <h2>Ждём вас</h2>
+          <h3>Адрес</h3>
+          <p>Ярославль, центр города</p>
+          <h3>Режим работы</h3>
+          <p>Ежедневно с 10:00 до 21:00</p>
+          <a href="#booking" class="button">
+            Записаться →
+          </a>
+        </div>
+        <iframe title="Карта Ярославля" src="https://www.openstreetmap.org/export/embed.html?bbox=39.865%2C57.615%2C39.905%2C57.645&amp;layer=mapnik" width="300" height="400" style="border:0" loading="lazy">
+        </iframe>
+      </section>
+    </main>
+    <footer>OBSIDIAN　 /　 Учебный проект. Все цены условные.</footer>
+    <dialog id="successModal" aria-label="Результат проверки">
+      <div class="success-icon">✓</div>
+      <h2>Проверка пройдена!</h2>
+      <p id="modalDate"></p>
+      <p id="modalPrice"></p>
+      <p>Демонстрационный режим. Заявка не отправлена.</p>
+      <button class="button" id="closeModal">
+        Отлично
+      </button>
+    </dialog>
+    <dialog id="photoModal" aria-label="Просмотр фотографии">
+      <button id="closePhoto" aria-label="Закрыть">
+        ×
+      </button>
+      <img id="largePhoto" alt="">
+    </dialog>
+  </body>
+</html>
